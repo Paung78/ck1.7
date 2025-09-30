@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PREMIUM TRX AI SERVER</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-blue: #00f0ff;
+      --neon-pink: #ff00f5;
+      --neon-green: #00ff9d;
+      --deep-space: #050510;
+      --cosmic-purple: #1a0a2e;
+      --starlight: #f0f0ff;
+      --cyber-yellow: #fff000;
+      --win-color: #00ff88;
+      --lose-color: #ff3a3a;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Rajdhani', sans-serif;
+      background-color: var(--deep-space);
+      color: var(--starlight);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.03) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 245, 0.03) 0%, transparent 25%),
+        linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(5,5,16,0.95));
+    }
+
+    /* Holographic glow effect */
+    @keyframes hologram-glow {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    /* Main container with futuristic design */
+    .ai-server-container {
+      position: relative;
+      width: 420px;
+      padding: 30px;
+      background: rgba(10, 10, 25, 0.7);
+      border: 1px solid var(--neon-blue);
+      box-shadow:
+        0 0 30px rgba(0, 240, 255, 0.3),
+        0 0 60px rgba(180, 0, 255, 0.2),
+        inset 0 0 20px rgba(0, 240, 255, 0.1);
+      border-radius: 5px;
+      z-index: 10;
+      clip-path: polygon(
+        0% 0%, 
+        100% 0%, 
+        100% calc(100% - 15px), 
+        calc(100% - 15px) 100%, 
+        0% 100%
+      );
+      overflow: hidden;
+      animation: hologram-glow 3s infinite alternate;
+    }
+
+    /* Diagonal corner accent */
+    .ai-server-container::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+      clip-path: polygon(100% 0, 0 100%, 100% 100%);
+      z-index: -1;
+    }
+
+    /* Scanning line animation */
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    .scanline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 240, 255, 0.1) 50%,
+        transparent 100%
+      );
+      animation: scanline 4s linear infinite;
+      z-index: -1;
+    }
+
+    /* Title styling */
+    .server-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      color: var(--neon-blue);
+      text-align: center;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+      letter-spacing: 3px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .server-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 25%;
+      width: 50%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--neon-blue),
+        transparent
+      );
+    }
+
+    /* Data display styling */
+    .data-display {
+      margin: 20px 0;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .data-item {
+      position: relative;
+      padding: 10px 15px;
+      background: rgba(15, 15, 30, 0.6);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 3px;
+      flex: 1;
+      margin: 0 5px;
+      overflow: hidden;
+    }
+
+    .data-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 240, 255, 0.05),
+        transparent
+      );
+      animation: scanline 3s linear infinite;
+    }
+
+    .data-label {
+      font-size: 0.7rem;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .data-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      color: var(--starlight);
+      word-break: break-all;
+    }
+
+    /* Prediction result styling */
+    .prediction-result {
+      margin: 25px 0;
+      padding: 20px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+      background: rgba(20, 20, 40, 0.6);
+      clip-path: polygon(
+        0% 0%, 
+        100% 0%, 
+        100% calc(100% - 10px), 
+        calc(100% - 10px) 100%, 
+        0% 100%
+      );
+      transition: all 0.3s ease;
+    }
+
+    /* Glowing border animation */
+    @keyframes border-glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.5); }
+      50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.8); }
+    }
+
+    .prediction-result.BIG {
+      color: var(--neon-green);
+      text-shadow: 0 0 15px rgba(0, 255, 157, 0.7);
+      border-color: var(--neon-green);
+      animation: border-glow 2s infinite;
+    }
+
+    .prediction-result.SMALL {
+      color: var(--neon-pink);
+      text-shadow: 0 0 15px rgba(255, 0, 245, 0.7);
+      border-color: var(--neon-pink);
+      animation: border-glow 2s infinite;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+      gap: 15px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      clip-path: polygon(
+        0% 0%, 
+        100% 0%, 
+        100% calc(100% - 8px), 
+        calc(100% - 8px) 100%, 
+        0% 100%
+      );
+    }
+
+    .win-btn {
+      background-color: rgba(0, 255, 136, 0.2);
+      color: var(--win-color);
+      border: 1px solid var(--win-color);
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+    }
+
+    .win-btn:hover {
+      background-color: rgba(0, 255, 136, 0.3);
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+    }
+
+    .lose-btn {
+      background-color: rgba(255, 58, 58, 0.2);
+      color: var(--lose-color);
+      border: 1px solid var(--lose-color);
+      box-shadow: 0 0 15px rgba(255, 58, 58, 0.3);
+    }
+
+    .lose-btn:hover {
+      background-color: rgba(255, 58, 58, 0.3);
+      box-shadow: 0 0 25px rgba(255, 58, 58, 0.5);
+    }
+
+    /* Server indicator */
+    .server-indicator {
+      text-align: center;
+      margin: 15px 0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      color: var(--neon-blue);
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+    }
+
+    /* Loading animation */
+    .loading-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 5, 16, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .loading-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .loading-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      color: var(--neon-blue);
+      margin-top: 20px;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+    }
+
+    @keyframes countdown {
+      0% { content: "5Sec"; }
+      20% { content: "4Sec"; }
+      40% { content: "3Sec"; }
+      60% { content: "2Sec"; }
+      80% { content: "1Sec"; }
+      100% { content: "0Sec"; }
+    }
+
+    .countdown::after {
+      content: "5Sec";
+      animation: countdown 5s steps(1) forwards;
+    }
+
+    /* Particle background effect */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(0, 240, 255, 0.5);
+      border-radius: 50%;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+    }
+
+    /* Signature styling */
+    .signature {
+      margin-top: 20px;
+      font-size: 0.7rem;
+      color: rgba(200, 200, 255, 0.3);
+      text-align: center;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .signature::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 240, 255, 0.3),
+        transparent
+      );
+    }
+
+    /* CRD BY animation */
+    .credit {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      color: var(--neon-pink);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.7;
+      text-shadow: 0 0 5px rgba(255, 0, 245, 0.5);
+      animation: credit-glow 2s infinite alternate;
+    }
+
+    @keyframes credit-glow {
+      0% { opacity: 0.5; text-shadow: 0 0 5px rgba(255, 0, 245, 0.5); }
+      100% { opacity: 1; text-shadow: 0 0 15px rgba(255, 0, 245, 0.8); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .ai-server-container {
+        width: 90%;
+        padding: 20px;
+      }
+      
+      .server-title {
+        font-size: 1.5rem;
+      }
+      
+      .prediction-result {
+        font-size: 1.5rem;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Particle background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Main container -->
+  <div class="ai-server-container">
+    <div class="scanline"></div>
+    
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner">
+        <svg viewBox="0 0 50 50" width="50" height="50">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="var(--neon-blue)" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="70">
+            <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+      <div class="loading-text countdown"></div>
+    </div>
+    
+    <h1 class="server-title">PREMIUM TRX AI SERVER</h1>
+    
+    <div class="server-indicator" id="serverIndicator">
+      ACTIVE SERVER: <span id="currentServer">1</span>
+    </div>
+    
+    <div class="data-display">
+      <div class="data-item">
+        <div class="data-label">PERIOD NUMBER</div>
+        <div class="data-value" id="periodNumber">20230801100010001</div>
+      </div>
+      <div class="data-item">
+        <div class="data-label">SEC</div>
+        <div class="data-value" id="seconds">00:--</div>
+      </div>
+    </div>
+    
+    <div class="prediction-result" id="prediction">-----</div>
+    
+    <div class="action-buttons">
+      <button class="action-btn win-btn" id="winBtn">WIN</button>
+      <button class="action-btn lose-btn" id="loseBtn">LOSE</button>
+    </div>
+    
+    <div class="signature">TRX AI SERVER SYSTEM</div>
+    <div class="credit">CRD BY PYAUNGGYI</div>
+  </div>
+
+  <script>
+    // Create particle background
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      
+      // Random size between 1-3px
+      const size = Math.random() * 2 + 1;
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      
+      // Random position
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.bottom = `-10px`;
+      
+      // Random animation duration (10-20s) and delay (0-10s)
+      const duration = Math.random() * 10 + 10;
+      const delay = Math.random() * 10;
+      particle.style.animationDuration = `${duration}s`;
+      particle.style.animationDelay = `${delay}s`;
+      
+      particlesContainer.appendChild(particle);
+    }
+
+    // Server patterns
+    const serverPatterns = {
+      1: ['BIG', 'SMALL', 'BIG', 'SMALL', 'BIG'],
+      2: ['BIG', 'BIG', 'SMALL', 'SMALL', 'BIG', 'BIG', 'SMALL'],
+      3: ['BIG', 'SMALL', 'SMALL', 'SMALL', 'BIG'],
+      4: ['SMALL', 'BIG', 'BIG', 'BIG', 'SMALL'],
+      5: ['BIG', 'BIG', 'SMALL', 'BIG', 'BIG'],
+      6: ['SMALL', 'SMALL', 'BIG', 'SMALL', 'BIG'],
+      7: ['BIG', 'BIG', 'BIG', 'SMALL', 'SMALL'],
+      8: ['SMALL', 'BIG', 'SMALL', 'BIG', 'SMALL'],
+      9: ['BIG', 'SMALL', 'BIG', 'BIG', 'SMALL', 'SMALL'],
+      10: ['SMALL', 'BIG', 'BIG', 'SMALL', 'BIG', 'SMALL']
+    };
+
+    // Custom random server rotation pattern
+    const serverRotationPattern = [1,8,2,4,5,9,1,3,4,8,3,10,4,10,4,3,3,4,8,7,2,1,9,4,3,8,1,3];
+    let rotationIndex = 0;
+
+    let currentServer = 1;
+    let currentPattern = serverPatterns[currentServer];
+    let patternIndex = 0;
+    let lastMinute = -1;
+
+    // Update server display
+    function updateServerDisplay() {
+      document.getElementById('currentServer').textContent = currentServer;
+    }
+
+    // Show loading animation
+    function showLoading() {
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      loadingOverlay.classList.add('active');
+      
+      // Reset countdown animation
+      const countdown = document.querySelector('.countdown');
+      countdown.style.animation = 'none';
+      void countdown.offsetWidth; // Trigger reflow
+      countdown.style.animation = 'countdown 5s steps(1) forwards';
+    }
+
+    // Hide loading animation
+    function hideLoading() {
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      loadingOverlay.classList.remove('active');
+    }
+
+    // Rotate server according to custom pattern
+    function rotateServer() {
+      showLoading();
+      
+      // Rotate after 5 seconds
+      setTimeout(() => {
+        currentServer = serverRotationPattern[rotationIndex];
+        currentPattern = serverPatterns[currentServer];
+        patternIndex = 0;
+        updateServerDisplay();
+        
+        // Move to next position in pattern (loop back to start if needed)
+        rotationIndex = (rotationIndex + 1) % serverRotationPattern.length;
+        
+        // Add visual feedback
+        const indicator = document.getElementById('serverIndicator');
+        indicator.style.animation = 'none';
+        void indicator.offsetWidth; // Trigger reflow
+        indicator.style.animation = 'pulse-glow 0.5s';
+        
+        hideLoading();
+      }, 5000);
+    }
+
+    // Win/Lose button handlers
+    document.getElementById('winBtn').addEventListener('click', function() {
+      // Just visual feedback for win button
+      const btn = this;
+      btn.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        btn.style.transform = 'scale(1)';
+      }, 100);
+    });
+    
+    document.getElementById('loseBtn').addEventListener('click', rotateServer);
+
+    // Update data every second
+    setInterval(() => {
+      const now = new Date();
+      const seconds = now.getUTCSeconds();
+      const remaining = 60 - seconds;
+      const minutes = now.getUTCMinutes();
+      const hours = now.getUTCHours();
+      const totalMinutes = hours * 60 + minutes;
+
+      // Update period number
+      const y = now.getUTCFullYear();
+      const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(now.getUTCDate()).padStart(2, '0');
+      const periodNum = `${y}${m}${d}1000${10001 + totalMinutes}`;
+      document.getElementById('periodNumber').textContent = periodNum;
+
+      // Update seconds
+      document.getElementById('seconds').textContent = `00:${String(remaining).padStart(2, '0')}`;
+
+      // Update prediction at minute change
+      if (seconds === 0 && lastMinute !== minutes) {
+        const predictionElement = document.getElementById('prediction');
+        const nextPrediction = currentPattern[patternIndex];
+        
+        // Add transition effect
+        predictionElement.style.opacity = '0';
+        setTimeout(() => {
+          predictionElement.textContent = nextPrediction;
+          predictionElement.className = `prediction-result ${nextPrediction}`;
+          predictionElement.style.opacity = '1';
+        }, 300);
+        
+        patternIndex = (patternIndex + 1) % currentPattern.length;
+        lastMinute = minutes;
+      }
+    }, 1000);
+
+    // Initialize
+    updateServerDisplay();
+  </script>
+</body>
+</html>
