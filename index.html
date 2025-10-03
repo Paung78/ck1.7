@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PREMIUM TRX AI SERVER</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
   <style>
     :root {
       --neon-blue: #00f0ff;
@@ -34,14 +37,8 @@
         linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(5,5,16,0.95));
     }
 
-    /* Holographic glow effect */
-    @keyframes hologram-glow {
-      0%, 100% { opacity: 0.8; }
-      50% { opacity: 1; }
-    }
-
-    /* Main container with futuristic design */
-    .ai-server-container {
+    /* Login Panel Styles */
+    .login-panel {
       position: relative;
       width: 420px;
       padding: 30px;
@@ -64,8 +61,7 @@
       animation: hologram-glow 3s infinite alternate;
     }
 
-    /* Diagonal corner accent */
-    .ai-server-container::after {
+    .login-panel::after {
       content: '';
       position: absolute;
       bottom: 0;
@@ -75,6 +71,170 @@
       background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
       clip-path: polygon(100% 0, 0 100%, 100% 100%);
       z-index: -1;
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+      color: white;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 32px;
+      color: white;
+      box-shadow: 0 6px 20px rgba(0, 195, 255, 0.5);
+      transform: rotate(10deg);
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      color: var(--neon-blue);
+      text-align: center;
+      margin-bottom: 5px;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+      letter-spacing: 3px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 25%;
+      width: 50%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--neon-blue),
+        transparent
+      );
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #8095b3;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--neon-blue);
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid rgba(0, 240, 255, 0.3);
+      border-radius: 10px;
+      font-size: 15px;
+      background: rgba(15, 15, 30, 0.6);
+      color: var(--starlight);
+      transition: all 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 240, 255, 0.3);
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 240, 255, 0.5);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #timer {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: var(--neon-blue);
+      padding: 12px;
+      background: rgba(15, 15, 30, 0.6);
+      border-radius: 8px;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+
+    #content {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(15, 15, 30, 0.6);
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+
+    .success-icon {
+      color: var(--neon-green);
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(200, 200, 255, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Holographic glow effect */
+    @keyframes hologram-glow {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
     }
 
     /* Scanning line animation */
@@ -99,32 +259,41 @@
       z-index: -1;
     }
 
-    /* Title styling */
-    .server-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.8rem;
-      color: var(--neon-blue);
-      text-align: center;
-      margin-bottom: 25px;
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
-      letter-spacing: 3px;
+    /* AI Server Container Styles */
+    .ai-server-container {
       position: relative;
-      padding-bottom: 10px;
+      width: 420px;
+      padding: 30px;
+      background: rgba(10, 10, 25, 0.7);
+      border: 1px solid var(--neon-blue);
+      box-shadow:
+        0 0 30px rgba(0, 240, 255, 0.3),
+        0 0 60px rgba(180, 0, 255, 0.2),
+        inset 0 0 20px rgba(0, 240, 255, 0.1);
+      border-radius: 5px;
+      z-index: 10;
+      clip-path: polygon(
+        0% 0%, 
+        100% 0%, 
+        100% calc(100% - 15px), 
+        calc(100% - 15px) 100%, 
+        0% 100%
+      );
+      overflow: hidden;
+      animation: hologram-glow 3s infinite alternate;
+      display: none;
     }
 
-    .server-title::after {
+    .ai-server-container::after {
       content: '';
       position: absolute;
       bottom: 0;
-      left: 25%;
-      width: 50%;
-      height: 2px;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        var(--neon-blue),
-        transparent
-      );
+      right: 0;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+      clip-path: polygon(100% 0, 0 100%, 100% 100%);
+      z-index: -1;
     }
 
     /* Data display styling */
@@ -405,12 +574,12 @@
 
     /* Responsive adjustments */
     @media (max-width: 480px) {
-      .ai-server-container {
+      .login-panel, .ai-server-container {
         width: 90%;
         padding: 20px;
       }
       
-      .server-title {
+      h1 {
         font-size: 1.5rem;
       }
       
@@ -425,8 +594,45 @@
   <!-- Particle background -->
   <div class="particles" id="particles"></div>
 
-  <!-- Main container -->
-  <div class="ai-server-container">
+  <!-- Login Panel -->
+  <div class="login-panel" id="loginPanel">
+    <div class="scanline"></div>
+    <div class="badge">PREMIUM</div>
+    
+    <div class="header">
+      <div class="logo">
+        <i class="fas fa-robot"></i>
+      </div>
+      <h1>PREMIUM TRX AI SERVER</h1>
+      <div class="subtitle">Intelligent Forecast System</div>
+    </div>
+    
+    <div class="form-group">
+      <label for="keyInput">Access Key</label>
+      <input type="text" id="keyInput" placeholder="Enter your premium access key">
+    </div>
+    
+    <button onclick="activateKey()">
+      <i class="fas fa-key"></i> ACTIVATE ACCESS
+    </button>
+    
+    <div id="timer"></div>
+    
+    <div id="content">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div style="margin-bottom: 15px; font-weight: 500;">Premium Access Granted!</div>
+      <button onclick="showPredictionPage()" style="background: linear-gradient(135deg, var(--neon-green), #00d9a0);">
+        <i class="fas fa-chart-line"></i> VIEW PREDICTIONS
+      </button>
+    </div>
+    
+    <div class="footer">CREDITS BY PYAUNGGYI</div>
+  </div>
+
+  <!-- AI Server Container -->
+  <div class="ai-server-container" id="aiServerContainer">
     <div class="scanline"></div>
     
     <!-- Loading overlay -->
@@ -470,151 +676,265 @@
   </div>
 
   <script>
-    // Create particle background
-    const particlesContainer = document.getElementById('particles');
-    for (let i = 0; i < 50; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      
-      // Random size between 1-3px
-      const size = Math.random() * 2 + 1;
-      particle.style.width = `${size}px`;
-      particle.style.height = `${size}px`;
-      
-      // Random position
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.bottom = `-10px`;
-      
-      // Random animation duration (10-20s) and delay (0-10s)
-      const duration = Math.random() * 10 + 10;
-      const delay = Math.random() * 10;
-      particle.style.animationDuration = `${duration}s`;
-      particle.style.animationDelay = `${delay}s`;
-      
-      particlesContainer.appendChild(particle);
-    }
-
-    // Server patterns
-    const serverPatterns = {
-      1: ['BIG', 'SMALL', 'BIG', 'SMALL', 'BIG'],
-      2: ['BIG', 'BIG', 'SMALL', 'SMALL', 'BIG', 'BIG', 'SMALL'],
-      3: ['BIG', 'SMALL', 'SMALL', 'SMALL', 'BIG'],
-      4: ['SMALL', 'BIG', 'BIG', 'BIG', 'SMALL'],
-      5: ['BIG', 'BIG', 'SMALL', 'BIG', 'BIG'],
-      6: ['SMALL', 'SMALL', 'BIG', 'SMALL', 'BIG'],
-      7: ['BIG', 'BIG', 'BIG', 'SMALL', 'SMALL'],
-      8: ['SMALL', 'BIG', 'SMALL', 'BIG', 'SMALL'],
-      9: ['BIG', 'SMALL', 'BIG', 'BIG', 'SMALL', 'SMALL'],
-      10: ['SMALL', 'BIG', 'BIG', 'SMALL', 'BIG', 'SMALL']
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAy3QvFmhKiOX38MZiINfZq2yYXGhb7uL8",
+      authDomain: "ck-adm.firebaseapp.com",
+      databaseURL: "https://ck-adm-default-rtdb.europe-west1.firebasedatabase.app/",
+      projectId: "ck-adm",
+      storageBucket: "ck-adm.appspot.com",
+      messagingSenderId: "192822942347",
+      appId: "1:192822942347:web:f27eee393e16c84544528e"
     };
 
-    // Custom random server rotation pattern
-    const serverRotationPattern = [1,8,2,4,5,9,1,3,4,8,3,10,4,10,4,3,3,4,8,7,2,1,9,4,3,8,1,3];
-    let rotationIndex = 0;
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
 
-    let currentServer = 1;
-    let currentPattern = serverPatterns[currentServer];
-    let patternIndex = 0;
-    let lastMinute = -1;
+    // Global Variables
+    let expireTime = parseInt(localStorage.getItem('expireTime')) || 0;
+    let timerInterval;
 
-    // Update server display
-    function updateServerDisplay() {
-      document.getElementById('currentServer').textContent = currentServer;
-    }
-
-    // Show loading animation
-    function showLoading() {
-      const loadingOverlay = document.getElementById('loadingOverlay');
-      loadingOverlay.classList.add('active');
-      
-      // Reset countdown animation
-      const countdown = document.querySelector('.countdown');
-      countdown.style.animation = 'none';
-      void countdown.offsetWidth; // Trigger reflow
-      countdown.style.animation = 'countdown 5s steps(1) forwards';
-    }
-
-    // Hide loading animation
-    function hideLoading() {
-      const loadingOverlay = document.getElementById('loadingOverlay');
-      loadingOverlay.classList.remove('active');
-    }
-
-    // Rotate server according to custom pattern
-    function rotateServer() {
-      showLoading();
-      
-      // Rotate after 5 seconds
-      setTimeout(() => {
-        currentServer = serverRotationPattern[rotationIndex];
-        currentPattern = serverPatterns[currentServer];
-        patternIndex = 0;
-        updateServerDisplay();
-        
-        // Move to next position in pattern (loop back to start if needed)
-        rotationIndex = (rotationIndex + 1) % serverRotationPattern.length;
-        
-        // Add visual feedback
-        const indicator = document.getElementById('serverIndicator');
-        indicator.style.animation = 'none';
-        void indicator.offsetWidth; // Trigger reflow
-        indicator.style.animation = 'pulse-glow 0.5s';
-        
-        hideLoading();
-      }, 5000);
-    }
-
-    // Win/Lose button handlers
-    document.getElementById('winBtn').addEventListener('click', function() {
-      // Just visual feedback for win button
-      const btn = this;
-      btn.style.transform = 'scale(0.95)';
-      setTimeout(() => {
-        btn.style.transform = 'scale(1)';
-      }, 100);
-    });
-    
-    document.getElementById('loseBtn').addEventListener('click', rotateServer);
-
-    // Update data every second
-    setInterval(() => {
-      const now = new Date();
-      const seconds = now.getUTCSeconds();
-      const remaining = 60 - seconds;
-      const minutes = now.getUTCMinutes();
-      const hours = now.getUTCHours();
-      const totalMinutes = hours * 60 + minutes;
-
-      // Update period number
-      const y = now.getUTCFullYear();
-      const m = String(now.getUTCMonth() + 1).padStart(2, '0');
-      const d = String(now.getUTCDate()).padStart(2, '0');
-      const periodNum = `${y}${m}${d}1000${10001 + totalMinutes}`;
-      document.getElementById('periodNumber').textContent = periodNum;
-
-      // Update seconds
-      document.getElementById('seconds').textContent = `00:${String(remaining).padStart(2, '0')}`;
-
-      // Update prediction at minute change
-      if (seconds === 0 && lastMinute !== minutes) {
-        const predictionElement = document.getElementById('prediction');
-        const nextPrediction = currentPattern[patternIndex];
-        
-        // Add transition effect
-        predictionElement.style.opacity = '0';
-        setTimeout(() => {
-          predictionElement.textContent = nextPrediction;
-          predictionElement.className = `prediction-result ${nextPrediction}`;
-          predictionElement.style.opacity = '1';
-        }, 300);
-        
-        patternIndex = (patternIndex + 1) % currentPattern.length;
-        lastMinute = minutes;
+    // Login Page Functions
+    function activateKey() {
+      const key = document.getElementById('keyInput').value.trim().toUpperCase();
+      if (!key) {
+        alert("Please enter a key");
+        return;
       }
-    }, 1000);
+
+      // Show loading state
+      const btn = document.querySelector('.login-panel button');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> VERIFYING...';
+      btn.disabled = true;
+
+      db.ref('keys/' + key).once('value').then(snapshot => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          if (data.used) {
+            alert("This key is already used!");
+            return;
+          }
+          
+          const extraTime = data.duration * 60 * 1000;
+          expireTime = Math.max(Date.now(), expireTime) + extraTime;
+          localStorage.setItem('expireTime', expireTime);
+          
+          db.ref('keys/' + key).update({ used: true });
+          
+          // Show success
+          document.getElementById('content').style.display = 'block';
+          alert(`Key Activated! Added ${data.duration} minutes`);
+          startSession();
+        } else {
+          alert("Invalid Key");
+        }
+      }).catch(error => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        alert("Connection error. Please try again.");
+        console.error(error);
+      });
+    }
+
+    function startSession() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function updateTimer() {
+      const now = Date.now();
+      const remaining = expireTime - now;
+      
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timer').textContent = "Premium expired";
+        document.getElementById('content').style.display = 'none';
+        localStorage.removeItem('expireTime');
+        // Auto redirect to login when premium expires
+        showLoginPage();
+        return;
+      }
+      
+      const hours = Math.floor(remaining / (1000 * 60 * 60));
+      const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+      
+      document.getElementById('timer').textContent = `Premium expires in: ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    function showPredictionPage() {
+      document.getElementById('loginPanel').style.display = 'none';
+      document.getElementById('aiServerContainer').style.display = 'block';
+      initializeAIServer();
+    }
+
+    function showLoginPage() {
+      document.getElementById('aiServerContainer').style.display = 'none';
+      document.getElementById('loginPanel').style.display = 'block';
+    }
 
     // Initialize
-    updateServerDisplay();
+    if (expireTime && Date.now() < expireTime) {
+      // If session is active, show success content
+      document.getElementById('content').style.display = 'block';
+      startSession();
+    }
+
+    // AI Server Code
+    function initializeAIServer() {
+      // Create particle background
+      const particlesContainer = document.getElementById('particles');
+      particlesContainer.innerHTML = '';
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size between 1-3px
+        const size = Math.random() * 2 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Random position
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.bottom = `-10px`;
+        
+        // Random animation duration (10-20s) and delay (0-10s)
+        const duration = Math.random() * 10 + 10;
+        const delay = Math.random() * 10;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.animationDelay = `${delay}s`;
+        
+        particlesContainer.appendChild(particle);
+      }
+
+      // Server patterns
+      const serverPatterns = {
+        1: ['BIG', 'SMALL', 'BIG', 'SMALL', 'BIG'],
+        2: ['BIG', 'BIG', 'SMALL', 'SMALL', 'BIG', 'BIG', 'SMALL'],
+        3: ['BIG', 'SMALL', 'SMALL', 'SMALL', 'BIG'],
+        4: ['SMALL', 'BIG', 'BIG', 'BIG', 'SMALL'],
+        5: ['BIG', 'BIG', 'SMALL', 'BIG', 'BIG'],
+        6: ['SMALL', 'SMALL', 'BIG', 'SMALL', 'BIG'],
+        7: ['BIG', 'BIG', 'BIG', 'SMALL', 'SMALL'],
+        8: ['SMALL', 'BIG', 'SMALL', 'BIG', 'SMALL'],
+        9: ['BIG', 'SMALL', 'BIG', 'BIG', 'SMALL', 'SMALL'],
+        10: ['SMALL', 'BIG', 'BIG', 'SMALL', 'BIG', 'SMALL']
+      };
+
+      // Custom random server rotation pattern
+      const serverRotationPattern = [1,8,2,4,5,9,1,3,4,8,3,10,4,10,4,3,3,4,8,7,2,1,9,4,3,8,1,3];
+      let rotationIndex = 0;
+
+      let currentServer = 1;
+      let currentPattern = serverPatterns[currentServer];
+      let patternIndex = 0;
+      let lastMinute = -1;
+
+      // Update server display
+      function updateServerDisplay() {
+        document.getElementById('currentServer').textContent = currentServer;
+      }
+
+      // Show loading animation
+      function showLoading() {
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        loadingOverlay.classList.add('active');
+        
+        // Reset countdown animation
+        const countdown = document.querySelector('.countdown');
+        countdown.style.animation = 'none';
+        void countdown.offsetWidth; // Trigger reflow
+        countdown.style.animation = 'countdown 5s steps(1) forwards';
+      }
+
+      // Hide loading animation
+      function hideLoading() {
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        loadingOverlay.classList.remove('active');
+      }
+
+      // Rotate server according to custom pattern
+      function rotateServer() {
+        showLoading();
+        
+        // Rotate after 5 seconds
+        setTimeout(() => {
+          currentServer = serverRotationPattern[rotationIndex];
+          currentPattern = serverPatterns[currentServer];
+          patternIndex = 0;
+          updateServerDisplay();
+          
+          // Move to next position in pattern (loop back to start if needed)
+          rotationIndex = (rotationIndex + 1) % serverRotationPattern.length;
+          
+          // Add visual feedback
+          const indicator = document.getElementById('serverIndicator');
+          indicator.style.animation = 'none';
+          void indicator.offsetWidth; // Trigger reflow
+          indicator.style.animation = 'pulse-glow 0.5s';
+          
+          hideLoading();
+        }, 5000);
+      }
+
+      // Win/Lose button handlers
+      document.getElementById('winBtn').addEventListener('click', function() {
+        // Just visual feedback for win button
+        const btn = this;
+        btn.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          btn.style.transform = 'scale(1)';
+        }, 100);
+      });
+      
+      document.getElementById('loseBtn').addEventListener('click', rotateServer);
+
+      // Update data every second
+      setInterval(() => {
+        const now = new Date();
+        const seconds = now.getUTCSeconds();
+        const remaining = 60 - seconds;
+        const minutes = now.getUTCMinutes();
+        const hours = now.getUTCHours();
+        const totalMinutes = hours * 60 + minutes;
+
+        // Update period number
+        const y = now.getUTCFullYear();
+        const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(now.getUTCDate()).padStart(2, '0');
+        const periodNum = `${y}${m}${d}1000${10001 + totalMinutes}`;
+        document.getElementById('periodNumber').textContent = periodNum;
+
+        // Update seconds
+        document.getElementById('seconds').textContent = `00:${String(remaining).padStart(2, '0')}`;
+
+        // Update prediction at minute change
+        if (seconds === 0 && lastMinute !== minutes) {
+          const predictionElement = document.getElementById('prediction');
+          const nextPrediction = currentPattern[patternIndex];
+          
+          // Add transition effect
+          predictionElement.style.opacity = '0';
+          setTimeout(() => {
+            predictionElement.textContent = nextPrediction;
+            predictionElement.className = `prediction-result ${nextPrediction}`;
+            predictionElement.style.opacity = '1';
+          }, 300);
+          
+          patternIndex = (patternIndex + 1) % currentPattern.length;
+          lastMinute = minutes;
+        }
+      }, 1000);
+
+      // Initialize
+      updateServerDisplay();
+    }
   </script>
 </body>
 </html>
